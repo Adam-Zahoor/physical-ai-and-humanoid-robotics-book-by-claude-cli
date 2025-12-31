@@ -1,0 +1,182 @@
+# Book Content API Contract
+
+## Overview
+This API contract defines the interfaces for the interactive components of the Physical AI and Humanoid Robotics book. These interfaces enable students and researchers to interact with simulation environments and content programmatically.
+
+## Base URL
+```
+https://api.physical-ai-book.com/v1
+```
+
+## Authentication
+All endpoints require authentication via API key in the header:
+```
+Authorization: Bearer {API_KEY}
+```
+
+## Endpoints
+
+### Chapter Content
+```
+GET /chapters/{chapter_id}
+```
+
+**Description**: Retrieve chapter content and metadata
+
+**Path Parameters**:
+- `chapter_id`: String - Unique identifier for the chapter
+
+**Response**:
+```json
+{
+  "id": "ch01-introduction-physical-ai",
+  "title": "Introduction to Physical AI",
+  "number": 1,
+  "category": "foundations",
+  "difficulty": "beginner",
+  "duration": 45,
+  "prerequisites": [],
+  "learning_objectives": [
+    "Understand the concept of embodied intelligence",
+    "Differentiate between digital AI and physical AI",
+    "Identify applications of humanoid robotics"
+  ],
+  "keywords": [
+    "embodied-intelligence",
+    "humanoid-robotics",
+    "physical-ai"
+  ],
+  "content": "# Markdown formatted chapter content...",
+  "exercises": [
+    {
+      "id": "ex01-01",
+      "title": "Embodied Intelligence Exercise",
+      "type": "simulation",
+      "instructions": "Run the simulation example to observe embodied intelligence..."
+    }
+  ],
+  "examples": [
+    {
+      "id": "ex01-01",
+      "title": "Simple Robot Simulation",
+      "type": "python",
+      "language": "python",
+      "platform": "gazebo",
+      "code": "import rospy\n# Example code here..."
+    }
+  ]
+}
+```
+
+### Simulation Execution
+```
+POST /simulations/execute
+```
+
+**Description**: Execute a simulation example from the book
+
+**Request Body**:
+```json
+{
+  "simulation_id": "sim01-01",
+  "parameters": {
+    "duration": 30,
+    "robot_model": "nao",
+    "environment": "gazebo"
+  }
+}
+```
+
+**Response**:
+```json
+{
+  "simulation_id": "sim01-01",
+  "status": "running",
+  "execution_id": "exec-12345",
+  "estimated_completion": "2025-12-29T15:30:00Z"
+}
+```
+
+### Exercise Submission
+```
+POST /exercises/{exercise_id}/submit
+```
+
+**Description**: Submit an exercise solution for validation
+
+**Path Parameters**:
+- `exercise_id`: String - Unique identifier for the exercise
+
+**Request Body**:
+```json
+{
+  "solution": "Python code or simulation results",
+  "student_id": "student-123",
+  "submission_notes": "Additional notes from student"
+}
+```
+
+**Response**:
+```json
+{
+  "exercise_id": "ex01-01",
+  "student_id": "student-123",
+  "status": "submitted",
+  "validation_results": {
+    "passed": true,
+    "feedback": "Solution validated successfully",
+    "suggestions": ["Consider optimizing the control algorithm"]
+  }
+}
+```
+
+### Content Search
+```
+GET /content/search
+```
+
+**Description**: Search across all book content using RAG capabilities
+
+**Query Parameters**:
+- `q`: String - Search query
+- `limit`: Integer - Number of results to return (default: 10)
+- `category`: String - Filter by content category (optional)
+
+**Response**:
+```json
+{
+  "query": "embodied intelligence",
+  "results": [
+    {
+      "id": "ch01-introduction-physical-ai",
+      "title": "Introduction to Physical AI",
+      "type": "chapter",
+      "relevance": 0.95,
+      "preview": "Embodied intelligence is the concept that intelligence emerges..."
+    }
+  ],
+  "total_results": 1
+}
+```
+
+## Error Responses
+
+All endpoints follow the same error response format:
+
+```json
+{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable error message",
+    "details": "Additional error details"
+  }
+}
+```
+
+## Common Error Codes
+
+- `400`: Bad Request - Invalid request parameters
+- `401`: Unauthorized - Missing or invalid authentication
+- `404`: Not Found - Requested resource does not exist
+- `429`: Too Many Requests - Rate limit exceeded
+- `500`: Internal Server Error - Server-side error

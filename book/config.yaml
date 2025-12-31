@@ -1,0 +1,63 @@
+# Configuration for Physical AI and Humanoid Robotics Book
+
+book_info:
+  title: "Physical AI and Humanoid Robotics"
+  subtitle: "An AI-Native Guide to Embodied Intelligence"
+  version: "1.0.0"
+  author: "Physical AI Team"
+  institution: "AI Robotics Institute"
+
+directories:
+  chapters: "book/chapters"
+  examples: "book/examples"
+  exercises: "book/exercises"
+  diagrams: "book/diagrams"
+  tools: "book/tools"
+  docs: "docs"
+
+simulation:
+  platforms:
+    - "gazebo"
+    - "unity"
+    - "nvidia-isaac"
+  default_platform: "gazebo"
+  ros2_distro: "humble"
+
+content:
+  format: "markdown"
+  ai_native: true
+  rag_compatible: true
+  modular: true
+  target_audience:
+    - "undergraduate_students"
+    - "graduate_students"
+    - "researchers"
+    - "ai_practitioners"
+
+development:
+  python_version: "3.11"
+  primary_language: "python"
+  middleware: "ros2"
+  target_os: "ubuntu_22.04"
+  cloud_alternatives:
+    - "aws"
+    - "gcp"
+    - "github_codespaces"
+
+validation:
+  quality_threshold: 80  # Minimum quality score for content
+  word_count_min: 300
+  word_count_max: 5000
+  required_elements:
+    - "introduction"
+    - "conclusion"
+    - "key_terms"
+    - "exercises"
+
+output:
+  formats:
+    - "markdown"
+    - "pdf"
+    - "html"
+  search_index: true
+  cross_references: true
